@@ -1,5 +1,6 @@
 import { Tabs } from 'expo-router';
 import React from 'react';
+import { Text } from 'react-native';
 
 import { HapticTab } from '@/components/haptic-tab';
 import { IconSymbol } from '@/components/ui/icon-symbol';
@@ -19,17 +20,38 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+            title: 'Home',
+            tabBarIcon: () => <Text>🏞</Text>,
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="guardCastle"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'Сторожить башню',
+            tabBarIcon: () => <Text>🌙</Text>,
         }}
       />
+        <Tabs.Screen
+            name="cleanArmor"
+            options={{
+                title: 'Почистить доспехи',
+                tabBarIcon: () => <Text>⚔️</Text>,
+            }}
+        />
+        <Tabs.Screen
+            name="trainingArena"
+            options={{
+                title: 'Тренироваться на арене',
+                tabBarIcon: () => <Text>🛡️</Text>,
+            }}
+        />
+        <Tabs.Screen
+            name="inspection"
+            options={{
+                title: 'Обход замка',
+                tabBarIcon: () => <Text>🏰</Text>,
+            }}
+        />
     </Tabs>
   );
 }
